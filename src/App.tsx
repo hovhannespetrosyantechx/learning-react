@@ -1,9 +1,51 @@
-// import { useState } from 'react'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
+import TaskInput from "./components/TaskInput";
+import TodoItem from "./components/TodoItem";
 
-function App() {
-
-  return '';
+export interface Task {
+  id: number;
+  text: string;
+  completed: boolean;
 }
 
-export default App
+function App() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  const addTask = (text: string) => {
+    const newTask: Task = { id: Date.now(), text, completed: false };
+
+    setTasks([...tasks, newTask]);
+  };
+
+  const toggleTask = (id: number) => {
+    const updatedTasks = tasks.map(task => 
+      task.id === id ? { ...task, completed: !task.completed } : task
+    );
+    setTasks(updatedTasks);
+  };
+
+  const deleteTask = (id: number) => {
+    const remainingTasks = tasks.filter(task => task.id !== id);
+    setTasks(remainingTasks);
+  };
+
+  return (
+    <div className="app">
+      <h1>ToDo App</h1>
+      <TaskInput onAddTask={addTask} />
+      <div>
+        {tasks.map((task) => (
+          <TodoItem 
+            key={task.id} 
+            task={task} 
+            onToggle={toggleTask} 
+            onDelete={deleteTask} 
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;
