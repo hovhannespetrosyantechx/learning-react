@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-interface Props{
-  onAddTask: (text:string) => void
+interface Props {
+  onAddTask: (text: string) => void;
 }
 
 function TaskInput({ onAddTask }: Props) {
@@ -15,7 +15,7 @@ function TaskInput({ onAddTask }: Props) {
   };
 
   return (
-    <div  >
+    <div className="task-input-container">
       <input
         type="text"
         value={inputValue}
@@ -28,4 +28,3 @@ function TaskInput({ onAddTask }: Props) {
 }
 
 export default TaskInput;
-             
