@@ -19,15 +19,22 @@ function App() {
   };
 
   const toggleTask = (id: number) => {
-    const updatedTasks = tasks.map(task => 
-      task.id === id ? { ...task, completed: !task.completed } : task
+    const updatedTasks = tasks.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task,
     );
     setTasks(updatedTasks);
   };
 
   const deleteTask = (id: number) => {
-    const remainingTasks = tasks.filter(task => task.id !== id);
+    const remainingTasks = tasks.filter((task) => task.id !== id);
     setTasks(remainingTasks);
+  };
+
+  const editTask = (id: number, newText: string) => {
+    const edditedTask = tasks.map((task) =>
+      task.id === id ? { ...task, text: newText} : task,
+    );
+    setTasks(edditedTask);
   };
 
   return (
@@ -36,11 +43,12 @@ function App() {
       <TaskInput onAddTask={addTask} />
       <div>
         {tasks.map((task) => (
-          <TodoItem 
-            key={task.id} 
-            task={task} 
-            onToggle={toggleTask} 
-            onDelete={deleteTask} 
+          <TodoItem
+            key={task.id}
+            task={task}
+            onToggle={toggleTask}
+            onDelete={deleteTask}
+            onEdit={editTask}
           />
         ))}
       </div>
