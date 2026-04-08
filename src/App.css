@@ -1,142 +1,168 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.app-shell {
+  min-height: 100vh;
+  padding: 32px 16px;
+  background-color: #f4f4f4;
+  color: #222222;
 }
 
-body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: #f4f6f9;
-  color: #1e2a3e;
-  padding: 2rem 1rem;
+.app-shell.dark {
+  background-color: #1f1f1f;
+  color: #f5f5f5;
 }
 
 .app {
-  max-width: 600px;
+  max-width: 700px;
   margin: 0 auto;
-  background: white;
-  border-radius: 24px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-  padding: 1.5rem;
+  padding: 24px;
+  border: 1px solid #d0d0d0;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.app-shell.dark .app {
+  border-color: #444444;
+  background-color: #2b2b2b;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 h1 {
-  text-align: center;
-  font-size: 1.8rem;
-  margin-bottom: 1.5rem;
-  color: #0f3b5c;
+  font-size: 2rem;
 }
 
-/* Task input area */
+.theme-toggle {
+  border: 1px solid #c0c0c0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #222222;
+  cursor: pointer;
+  padding: 10px 14px;
+}
+
+.app-shell.dark .theme-toggle {
+  border-color: #555555;
+  background-color: #3a3a3a;
+  color: #f5f5f5;
+}
+
 .task-input-container {
   display: flex;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
-.task-input-container input {
+.task-input-container input,
+.todo-item input[type="text"] {
   flex: 1;
-  padding: 0.7rem 1rem;
-  border: 1px solid #ccc;
-  border-radius: 40px;
-  font-size: 1rem;
-  outline: none;
-  transition: 0.2s;
+  border: 1px solid #c8c8c8;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background-color: #ffffff;
+  color: #222222;
 }
 
-.task-input-container input:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+.app-shell.dark .task-input-container input,
+.app-shell.dark .todo-item input[type="text"] {
+  border-color: #555555;
+  background-color: #3a3a3a;
+  color: #f5f5f5;
 }
 
 .task-input-container button {
-  background: #3b82f6;
-  color: white;
   border: none;
-  padding: 0.7rem 1.3rem;
-  border-radius: 40px;
-  font-weight: bold;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
   cursor: pointer;
-  transition: 0.2s;
+  padding: 10px 14px;
 }
 
-.task-input-container button:hover {
-  background: #2563eb;
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-state {
+  padding: 16px;
+  border: 1px dashed #c8c8c8;
+  border-radius: 8px;
+  text-align: center;
+  color: #666666;
+}
+
+.app-shell.dark .empty-state {
+  border-color: #555555;
+  color: #cccccc;
 }
 
 .todo-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  padding: 0.7rem 1rem;
-  margin-bottom: 0.7rem;
-  transition: 0.1s;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background-color: #fafafa;
 }
 
-.todo-item:hover {
-  background: #ffffff;
-  border-color: #cbd5e1;
+.app-shell.dark .todo-item {
+  border-color: #555555;
+  background-color: #333333;
 }
 
 .todo-item input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  accent-color: #3b82f6;
+  accent-color: #2563eb;
 }
 
 .todo-item span {
   flex: 1;
-  font-size: 1rem;
   word-break: break-word;
 }
 
-.todo-item span[style*="line-through"] {
-  color: #9ca3af;
-}
-
 .todo-item button {
-  background: none;
   border: none;
-  padding: 0.4rem 0.8rem;
-  border-radius: 30px;
+  border-radius: 6px;
+  background-color: transparent;
   cursor: pointer;
-  font-weight: 500;
-  transition: 0.2s;
+  padding: 8px 10px;
 }
 
 .todo-item button:first-of-type {
-  color: #f59e0b;
-}
-.todo-item button:first-of-type:hover {
-  background: #fef3c7;
+  color: #b45309;
 }
 
 .todo-item button:last-of-type {
-  color: #ef4444;
-}
-.todo-item button:last-of-type:hover {
-  background: #fee2e2;
+  color: #dc2626;
 }
 
-.todo-item input[type="text"] {
-  flex: 1;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid #3b82f6;
-  border-radius: 16px;
-  font-size: 1rem;
-  outline: none;
+.todo-item button.save-btn {
+  background-color: #059669;
+  color: #ffffff;
 }
 
-.todo-item button.save-btn,
 .todo-item button.cancel-btn {
-  background: #10b981;
-  color: white;
+  background-color: #6b7280;
+  color: #ffffff;
 }
-.todo-item button.cancel-btn {
-  background: #6b7280;
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-input-container {
+    flex-direction: column;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
 }

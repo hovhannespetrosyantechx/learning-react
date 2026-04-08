@@ -11,10 +11,11 @@ export interface Task {
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [darkMode, setDarkMode] = useState(false);
 
   const addTask = (text: string) => {
     const newTask: Task = { id: Date.now(), text, completed: false };
-
+    // console.log(newTask);
     setTasks([...tasks, newTask]);
   };
 
@@ -32,27 +33,49 @@ function App() {
 
   const editTask = (id: number, newText: string) => {
     const edditedTask = tasks.map((task) =>
-      task.id === id ? { ...task, text: newText} : task,
+      task.id === id ? { ...task, text: newText } : task,
     );
     setTasks(edditedTask);
   };
 
   return (
-    <div className="app">
-      <h1>ToDo App</h1>
-      <TaskInput onAddTask={addTask} />
-      <div>
-        {tasks.map((task) => (
-          <TodoItem
-            key={task.id}
-            task={task}
-            onToggle={toggleTask}
-            onDelete={deleteTask}
-            onEdit={editTask}
-          />
-        ))}
+    <main className={`app-shell ${darkMode ? "dark" : "light"}`}>
+      <div className="app">
+        <div className="app-header">
+          <div>
+            <h1>ToDo App</h1>
+          </div>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setDarkMode((currentMode) => !currentMode)}
+            aria-pressed={darkMode}>
+            {darkMode ? "Light mode" : "Dark mode"}
+          </button>
+        </div>
+
+        <TaskInput onAddTask={addTask} />
+
+        <div className="task-list">
+          {tasks.length === 0 ? (
+            <p className="empty-state">
+              No tasks yet. Add one above to get started.
+            </p>
+          ) : (
+            tasks.map((task) => (
+              <TodoItem
+                key={task.id}
+                task={task}
+                onToggle={toggleTask}
+                onDelete={deleteTask}
+                onEdit={editTask}
+              />
+            ))
+          )}
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
 

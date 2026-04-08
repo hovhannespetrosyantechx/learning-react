@@ -33,8 +33,7 @@ function TodoItem({ task, onToggle, onDelete, onEdit }: TodoProps) {
         />
       ) : (
         <span
-          style={{ textDecoration: task.completed ? "line-through" : "none" }}
-        >
+          style={{ textDecoration: task.completed ? "line-through" : "none" }}>
           {task.text}
         </span>
       )}
