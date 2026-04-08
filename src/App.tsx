@@ -1,121 +1,101 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
+import TaskInput from "./components/TaskInput";
+import TodoItem from "./components/TodoItem";
+import FilterBar from "./components/FilterBar";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+export interface Task {
+  id: number;
+  text: string;
+  completed: boolean;
 }
 
-export default App
+type Filter = "all" | "pending" | "completed";
+
+function App() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [darkMode, setDarkMode] = useState(false);
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const addTask = (text: string) => {
+    const newTask: Task = { id: Date.now(), text, completed: false };
+    setTasks([...tasks, newTask]);
+  };
+
+  const toggleTask = (id: number) => {
+    const updatedTasks = tasks.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task,
+    );
+    setTasks(updatedTasks);
+  };
+
+  const deleteTask = (id: number) => {
+    const remainingTasks = tasks.filter((task) => task.id !== id);
+    setTasks(remainingTasks);
+  };
+
+  const editTask = (id: number, newText: string) => {
+    const editedTask = tasks.map((task) =>
+      task.id === id ? { ...task, text: newText } : task,
+    );
+    setTasks(editedTask);
+  };
+
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "pending") return !task.completed;
+    if (filter === "completed") return task.completed;
+    return true;
+  });
+
+  const counts = {
+    all: tasks.length,
+    pending: tasks.filter((t) => !t.completed).length,
+    completed: tasks.filter((t) => t.completed).length,
+  };
+
+  return (
+    <main className={`app-shell ${darkMode ? "dark" : "light"}`}>
+      <div className="app">
+        <div className="app-header">
+          <div>
+            <h1>ToDo App</h1>
+          </div>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setDarkMode((currentMode) => !currentMode)}
+            aria-pressed={darkMode}>
+            {darkMode ? "Light mode" : "Dark mode"}
+          </button>
+        </div>
+
+        <TaskInput onAddTask={addTask} />
+
+        <FilterBar current={filter} onChange={setFilter} counts={counts} />
+
+        <div className="task-list">
+          {filteredTasks.length === 0 ? (
+            <p className="empty-state">
+              {tasks.length === 0
+                ? "No tasks yet. Add one above to get started."
+                : `No ${filter} tasks.`}
+            </p>
+          ) : (
+            filteredTasks.map((task) => (
+              <TodoItem
+                key={task.id}
+                task={task}
+                onToggle={toggleTask}
+                onDelete={deleteTask}
+                onEdit={editTask}
+              />
+            ))
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export default App;
