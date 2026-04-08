@@ -49,8 +49,8 @@ function TodoItem({ task, onToggle, onDelete, onEdit }: TodoProps) {
         </>
       ) : (
         <>
-          <button onClick={() => setIsEditing(true)}>Edit</button>
-          <button onClick={() => onDelete(task.id)}>Delete</button>
+          <button onClick={() => setIsEditing(true)}><i className="fas fa-pencil-alt"></i></button>
+          <button onClick={() => onDelete(task.id)}><i className="fas fa-trash-alt"></i></button>
         </>
       )}
     </div>
