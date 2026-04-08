@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import TaskInput from "./components/TaskInput";
 import TodoItem from "./components/TodoItem";
+import FilterBar from "./components/FilterBar";
 
 export interface Task {
   id: number;
@@ -9,13 +10,15 @@ export interface Task {
   completed: boolean;
 }
 
+type Filter = "all" | "pending" | "completed";
+
 function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [darkMode, setDarkMode] = useState(false);
+  const [filter, setFilter] = useState<Filter>("all");
 
   const addTask = (text: string) => {
     const newTask: Task = { id: Date.now(), text, completed: false };
-    // console.log(newTask);
     setTasks([...tasks, newTask]);
   };
 
@@ -32,10 +35,22 @@ function App() {
   };
 
   const editTask = (id: number, newText: string) => {
-    const edditedTask = tasks.map((task) =>
+    const editedTask = tasks.map((task) =>
       task.id === id ? { ...task, text: newText } : task,
     );
-    setTasks(edditedTask);
+    setTasks(editedTask);
+  };
+
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "pending") return !task.completed;
+    if (filter === "completed") return task.completed;
+    return true;
+  });
+
+  const counts = {
+    all: tasks.length,
+    pending: tasks.filter((t) => !t.completed).length,
+    completed: tasks.filter((t) => t.completed).length,
   };
 
   return (
@@ -57,13 +72,17 @@ function App() {
 
         <TaskInput onAddTask={addTask} />
 
+        <FilterBar current={filter} onChange={setFilter} counts={counts} />
+
         <div className="task-list">
-          {tasks.length === 0 ? (
+          {filteredTasks.length === 0 ? (
             <p className="empty-state">
-              No tasks yet. Add one above to get started.
+              {tasks.length === 0
+                ? "No tasks yet. Add one above to get started."
+                : `No ${filter} tasks.`}
             </p>
           ) : (
-            tasks.map((task) => (
+            filteredTasks.map((task) => (
               <TodoItem
                 key={task.id}
                 task={task}
