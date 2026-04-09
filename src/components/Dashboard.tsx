@@ -1,16 +1,16 @@
-import { useUser } from "../context/UserContext";
-import { getTodaysDate } from "../utils/getDateHelper";
+// import { useUser } from "../context/UserContext";
+import { ActivitySection } from "./ActivitySection";
+import { CardGrid } from "./CardGrid";
+import { Welcome } from "./WeclomeSection";
+
 
 export const Dashboard = () => {
-  const { currentUser } = useUser();
+//   const { currentUser } = useUser();
   return (
     <main>
-      <div>
-        <h1>Welcome back, {currentUser?.username} !</h1>
-        <p>Today is {getTodaysDate()}</p>
-      </div>
-      <div></div>
-      <div></div>// activity
+      <Welcome/>
+      <CardGrid/>
+      <ActivitySection/>
     </main>
   );
 };
