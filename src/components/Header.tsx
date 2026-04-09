@@ -1,8 +1,8 @@
 export const Header = () =>{
     return (
-        <header style={{ borderBottom: '1px solid #ccc', padding: '1rem' }}>
-            <h1>My Dashboard</h1>
-            <div></div>
+        <header>
+            <h2>Logo</h2>
+            <div>left part</div>
         </header>
     )
 } 
