@@ -1,0 +1,455 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #24324b;
+  background: linear-gradient(180deg, #f4f8ff 0%, #e8f7fb 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --text-main: #22314d;
+  --text-soft: #6d7e9d;
+  --panel: rgba(255, 255, 255, 0.92);
+  --border: rgba(210, 222, 241, 0.85);
+  --shadow: 0 18px 36px rgba(115, 148, 191, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--text-main);
+  background: linear-gradient(180deg, #f6f9ff 0%, #e4f7fb 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(220, 228, 243, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.app-header__brand,
+.app-header__actions {
+  display: flex;
+  align-items: center;
+}
+
+.app-header__brand {
+  gap: 0.75rem;
+}
+
+.app-header__brand h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2vw, 1.95rem);
+  font-weight: 800;
+}
+
+.app-header__logo {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  background: linear-gradient(135deg, #1197f5, #0a73dd);
+  box-shadow: 0 10px 18px rgba(17, 151, 245, 0.22);
+}
+
+.app-header__logo svg,
+.app-header__logout svg,
+.form-field__label svg,
+.login-card__submit svg,
+.activity-section__icon svg,
+.stats-card__icon svg,
+.activity-item__icon svg,
+.activity-item__clock svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.app-header__nav {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.app-header__actions {
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.app-header__welcome,
+.app-header__prompt {
+  color: #7d90b1;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.app-header__email {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.app-header__logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #33415c;
+  font-weight: 700;
+  box-shadow: 0 8px 16px rgba(179, 193, 216, 0.14);
+}
+
+.login-page,
+.dashboard {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5rem) 1.25rem 4rem;
+}
+
+.login-page {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+}
+
+.login-page__intro {
+  text-align: center;
+}
+
+.login-page__intro h1,
+.welcome-section h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.login-page__intro p,
+.welcome-section p,
+.activity-section__header p {
+  margin: 0.75rem 0 0;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.login-card,
+.activity-section,
+.stats-card {
+  background: var(--panel);
+  border: 1px solid rgba(234, 239, 248, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.login-card {
+  width: min(100%, 360px);
+  padding: 1.55rem;
+  border-radius: 1.2rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.form-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #596985;
+  font-size: 0.97rem;
+  font-weight: 700;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d9e3f2;
+  border-radius: 0.7rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-main);
+  box-shadow: inset 0 1px 2px rgba(117, 133, 160, 0.05);
+}
+
+.form-field input::placeholder {
+  color: #9aa8c1;
+}
+
+.form-field input:focus {
+  border-color: #84bef8;
+  box-shadow: 0 0 0 4px rgba(132, 190, 248, 0.18);
+}
+
+.login-card__submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+  padding: 0.95rem 1.1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(90deg, #71d3e8 0%, #739ff7 100%);
+  box-shadow: 0 16px 28px rgba(110, 165, 243, 0.22);
+}
+
+.welcome-section {
+  text-align: center;
+  padding-top: 0.5rem;
+}
+
+.welcome-section__accent {
+  display: block;
+  width: 5rem;
+  height: 0.28rem;
+  margin: 1rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #14c0ee, #18a4ef);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 2.2rem;
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 145px;
+  padding: 1.25rem;
+  border-radius: 1.15rem;
+}
+
+.stats-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.stats-card__icon--profile {
+  background: linear-gradient(135deg, #1396f4, #0b74df);
+}
+
+.stats-card__icon--email {
+  background: linear-gradient(135deg, #ff7d1c, #ff4f1b);
+}
+
+.stats-card__icon--calendar {
+  background: linear-gradient(135deg, #26cb6c, #13ab55);
+}
+
+.stats-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.stats-card__label {
+  color: #34496f;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.stats-card__value {
+  margin: 1.4rem 0 0;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.stats-card__status {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.activity-section {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  border-radius: 1.2rem;
+}
+
+.activity-section__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.activity-section__header h3 {
+  margin: 0;
+  font-size: 1.85rem;
+}
+
+.activity-section__icon {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: linear-gradient(180deg, #cf45ea, #8f54ff);
+}
+
+.activity-section__list {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 1.5rem;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 0.9rem;
+  border-radius: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.activity-item--success {
+  background: rgba(235, 255, 242, 0.72);
+  border-color: rgba(194, 241, 206, 0.95);
+}
+
+.activity-item--info {
+  background: rgba(238, 248, 255, 0.88);
+  border-color: rgba(205, 229, 252, 0.95);
+}
+
+.activity-item__dot {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.activity-item__dot--success {
+  background: #23c45d;
+}
+
+.activity-item__dot--info {
+  background: #1a95f2;
+}
+
+.activity-item__content {
+  flex: 1;
+}
+
+.activity-item__content h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.activity-item__content p {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.activity-item__clock,
+.activity-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-item__icon--success {
+  color: #20bb5c;
+}
+
+.activity-item__icon--info {
+  color: #4e72ff;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-header__nav,
+  .app-header__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-page,
+  .dashboard {
+    padding-top: 2rem;
+  }
+
+  .app-header__actions {
+    gap: 0.75rem;
+  }
+
+  .app-header__welcome,
+  .app-header__email {
+    width: 100%;
+  }
+
+  .stats-card {
+    min-height: 0;
+  }
+
+  .activity-section__header {
+    align-items: center;
+  }
+
+  .activity-section__header h3 {
+    font-size: 1.45rem;
+  }
+}

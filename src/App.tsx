@@ -6,14 +6,13 @@ import { Login } from "./components/Login";
 import { useUser } from "./context/UserContext";
 
 function App() {
-  const {isLoggedIn} = useUser();
-  console.log(isLoggedIn);
-    
+  const { isLoggedIn } = useUser();
+
   return (
-    <>
+    <div className="app-shell">
       <Header />
       {isLoggedIn ? <Dashboard /> : <Login />}
-    </>
+    </div>
   );
 }
 

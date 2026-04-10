@@ -7,10 +7,10 @@ import { Welcome } from "./WeclomeSection";
 export const Dashboard = () => {
 //   const { currentUser } = useUser();
   return (
-    <main>
-      <Welcome/>
-      <CardGrid/>
-      <ActivitySection/>
+    <main className="dashboard">
+      <Welcome />
+      <CardGrid />
+      <ActivitySection />
     </main>
   );
 };

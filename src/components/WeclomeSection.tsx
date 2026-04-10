@@ -4,9 +4,10 @@ import { useUser } from "../context/UserContext";
 export function Welcome() {
   const { currentUser } = useUser();
   return (
-    <div>
-      <h1>Welcome back, {currentUser?.username} !</h1>
+    <div className="welcome-section">
+      <h1>Welcome back, {currentUser?.email}!</h1>
       <p>Today is {getTodaysDate()}</p>
+      <span className="welcome-section__accent" aria-hidden="true" />
     </div>
   );
 }
