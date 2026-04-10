@@ -19,20 +19,22 @@ export function ActivitySection() {
   return (
     <section className="activity-section">
       <div className="activity-section__header">
-        <span className="activity-section__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M4 12h4l2-6 4 12 2-6h4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
         <div>
-          <h3>Recent Activity</h3>
+          <h3>
+            <span className="activity-section__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 12h4l2-6 4 12 2-6h4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            Recent Activity
+          </h3>
           <p>Your recent dashboard activities</p>
         </div>
       </div>

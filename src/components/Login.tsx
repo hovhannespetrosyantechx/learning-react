@@ -67,7 +67,10 @@ export const Login = () => {
           />
         </label>
 
-        <button className="login-card__submit" type="submit">
+        <button
+          className="login-card__submit"
+          type="submit"
+          disabled={!username.trim() || !email.trim()}>
           <span>Sign In</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path

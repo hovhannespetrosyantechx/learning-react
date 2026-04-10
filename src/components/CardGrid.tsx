@@ -6,7 +6,7 @@ export function CardGrid() {
   const statsData = [
     {
       label: "Profile",
-      value: currentUser?.email ?? "N/A",
+      value: currentUser?.username ?? "N/A",
       icon: "profile",
       status: "Active user",
     },
