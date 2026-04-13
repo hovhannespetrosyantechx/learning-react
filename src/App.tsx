@@ -4,7 +4,7 @@ import { Article } from "./components/Article";
 import { Dashboard } from "./components/Dashboard";
 import { Login } from "./components/Login";
 import { UserProvider } from "./context/UserContext";
-import { Layout } from "./components/Layour";
+import { Layout } from "./components/Layout";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { PageNotFound } from "./components/PageNotFound";
