@@ -1,7 +1,14 @@
 import { useUser } from "../context/UserContext";
+import { useNavigate } from "react-router-dom";
 
 export const Header = () => {
   const { isLoggedIn, currentUser, handleLogout } = useUser();
+  const navigate = useNavigate();
+
+  const onLogout = () => {
+    handleLogout();
+    navigate("/");
+  };
 
   return (
     <header className="app-header">
@@ -35,7 +42,7 @@ export const Header = () => {
                   {currentUser?.username}
                 </strong>
               </div>
-              <button className="app-header__logout" onClick={handleLogout}>
+              <button className="app-header__logout" onClick={onLogout}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     d="M10 17l5-5-5-5M15 12H3M13 3h5a1 1 0 011 1v16a1 1 0 01-1 1h-5"

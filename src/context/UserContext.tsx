@@ -18,7 +18,9 @@ export const UserContext = createContext<UserContextType | undefined>(
 );
 
 export const UserProvider = ({ children }: { children: React.ReactNode }) => {
-  const [isLoggedIn, setLoggedIn] = useState(false);
+  const [isLoggedIn, setLoggedIn] = useState(() => {
+    return getSavedUser() !== null;
+  });
   const [currentUser, setCurrentUser] = useState<User | null>(null);
 
   useEffect(() => {
