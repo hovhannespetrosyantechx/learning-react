@@ -7,6 +7,7 @@ import { UserProvider } from "./context/UserContext";
 import { Layout } from "./components/Layour";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { PageNotFound } from "./components/PageNotFound";
 const router = createBrowserRouter([
   {
     element: <Layout />,
@@ -40,7 +41,7 @@ const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <div>404 Not found</div>,
+    element: <PageNotFound/>,
   },
 ]);
 
