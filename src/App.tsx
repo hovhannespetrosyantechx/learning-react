@@ -2,9 +2,8 @@
 import "./App.css";
 import { Article } from "./components/Article";
 import { Dashboard } from "./components/Dashboard";
-// import { Header } from "./components/Header";
 import { Login } from "./components/Login";
-// import { UserProvider, useUser } from "./context/UserContext";
+import { UserProvider } from "./context/UserContext";
 import { Layout } from "./components/Layour";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -18,6 +17,14 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/articles",
+        element: (
+          <ProtectedRoute>
+            <Article />
           </ProtectedRoute>
         ),
       },
@@ -38,11 +45,10 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  
   return (
-    <>
+    <UserProvider>
       <RouterProvider router={router} />
-    </>
+    </UserProvider>
   );
 }
 

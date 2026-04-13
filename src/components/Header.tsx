@@ -1,5 +1,5 @@
 import { useUser } from "../context/UserContext";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export const Header = () => {
   const { isLoggedIn, currentUser, handleLogout } = useUser();
@@ -36,6 +36,28 @@ export const Header = () => {
         <nav className="app-header__nav">
           {isLoggedIn ? (
             <div className="app-header__actions">
+              <div className="app-header__links">
+                <NavLink
+                  to={`/user/${currentUser?.username}`}
+                  className={({ isActive }) =>
+                    isActive
+                      ? "app-header__link app-header__link--active"
+                      : "app-header__link"
+                  }
+                >
+                  Dashboard
+                </NavLink>
+                <NavLink
+                  to="/articles"
+                  className={({ isActive }) =>
+                    isActive
+                      ? "app-header__link app-header__link--active"
+                      : "app-header__link"
+                  }
+                >
+                  Articles
+                </NavLink>
+              </div>
               <div className="app-header__user">
                 <span className="app-header__welcome">Welcome back,</span>
                 <strong className="app-header__email">
