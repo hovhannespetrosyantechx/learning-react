@@ -19,7 +19,7 @@ export function getSavedArticles(username: string): ArticleData[] {
       return parsed;
     }
   } catch {
-    console.log('problem with the articel arry');
+    console.log('problem with the articel array');
     
   }
 
