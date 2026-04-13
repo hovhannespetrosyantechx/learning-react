@@ -1,13 +1,17 @@
 import React, { useState } from "react";
 import { useUser } from "../context/UserContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 export const Login = () => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const { handleLogin } = useUser();
+  const { handleLogin, isLoggedIn, currentUser } = useUser();
   const navigate = useNavigate();
 
+
+  if (isLoggedIn && currentUser) {
+    return <Navigate to={`/user/${currentUser.username}`} replace />;
+  }
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (username.trim() && email.trim()) {
