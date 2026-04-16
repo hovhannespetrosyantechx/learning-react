@@ -182,3 +182,88 @@
     border-right-color: var(--border);
   }
 }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f4f6f9;
+  color: #1a1a1a;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #1a1a1a;
+}
+
+.content {
+  width: 100%;
+  max-width: 600px;
+}
+
+.fact-fetcher {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.fetch-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.fetch-button:hover {
+  background-color: #2563eb;
+}
+
+.fact-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.fact-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #2d2d2d;
+  margin-bottom: 14px;
+}
+
+.timestamp {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.status-text {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.error-text {
+  color: #ef4444;
+  font-size: 0.95rem;
+}

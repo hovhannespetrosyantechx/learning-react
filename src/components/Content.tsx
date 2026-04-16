@@ -1,13 +1,11 @@
 import FactFetcher from "./FactFetcher";
 
-export function Content() {
-  
-
+function Content() {
   return (
-    <div>
-      <FactFetcher/>
-    </div> 
-  )
+    <main className="content">
+      <FactFetcher />
+    </main>
+  );
 }
 
 export default Content;

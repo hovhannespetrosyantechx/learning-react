@@ -1,12 +1,9 @@
-
-
 interface Props {
-  text: string
-}
-function Title({text}: Props ) {
-  return (
-    <h1>{text}</h1>
-  )
+  text: string;
 }
 
-export default Title
+function Title({ text }: Props) {
+  return <h1 className="title">{text}</h1>;
+}
+
+export default Title;

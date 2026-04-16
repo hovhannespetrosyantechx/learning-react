@@ -1,19 +1,14 @@
-// import { useState } from 'react'
-// import { useState } from 'react';
-import './App.css'
-import { Content } from './components/Content';
-import  Title  from './components/Title';
-
+import "./App.css";
+import Content from "./components/Content";
+import Title from "./components/Title";
 
 function App() {
-
   return (
-    <div>
-      <Title text="Random Usless Fact"/>
-      <Content/>
+    <div className="app">
+      <Title text="Random Useless Facts" />
+      <Content />
     </div>
-    
-  )
+  );
 }
 
-export default App
+export default App;
