@@ -1,121 +1,94 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useReducer, useRef, type MouseEvent } from 'react';
+import { reducer, initialState} from './utils/reducer';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const COLORS = [
+  '#378ADD','#1D9E75','#D85A30','#D4537E',
+  '#7F77DD','#BA7517','#639922','#E24B4A'
+];
+
+export default function DrawingApp() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const counterRef = useRef<number>(0);
+
+  const handleCanvasClick = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    counterRef.current += 1;
+    dispatch({ type: 'ADD_POINT', payload: { x, y, id: counterRef.current } });
+  };
+
+  const handleClear = () => {
+    counterRef.current = 0;
+    dispatch({ type: 'CLEAR' });
+  };
+
+  const current = state.history[state.history.length - 1];
+  const canUndo = state.history.length > 1;
+  const canRedo = state.future.length > 0;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="app">
+      <h2 className="sr-only">Drawing app with undo and redo using a history and future stack</h2>
+
+      <div className="toolbar">
+        <h1>Drawing App — Undo / Redo</h1>
+        <button className="btn btn-clear" onClick={handleClear}>clear</button>
+        <button 
+          className="btn" 
+          disabled={!canUndo} 
+          onClick={() => dispatch({ type: 'UNDO' })}
         >
-          Count is {count}
+          ↩ undo <span className="btn-count">{state.history.length - 1}</span>
         </button>
-      </section>
+        <button 
+          className="btn" 
+          disabled={!canRedo} 
+          onClick={() => dispatch({ type: 'REDO' })}
+        >
+          ↪ redo <span className="btn-count">{state.future.length}</span>
+        </button>
+      </div>
 
-      <div className="ticks"></div>
+      <div className="canvas-wrap" onClick={handleCanvasClick}>
+        <div className="canvas-grid"></div>
+        {current.length === 0 && (
+          <div className="canvas-empty">
+            click anywhere<br />to add a point
+          </div>
+        )}
+        
+        {current.map((pt, i) => (
+          <div 
+            key={pt.id} 
+            className="point" 
+            style={{ left: pt.x, top: pt.y }}
+          >
+            <div 
+              className="point-dot" 
+              style={{ background: COLORS[i % COLORS.length] }}
+            ></div>
+            <span className="point-label">P{pt.id}</span>
+          </div>
+        ))}
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <div className="stats-bar">
+        <div className="stat">
+          <span className="stat-label">points</span>
+          <span className="stat-value green">{current.length}</span>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="stat">
+          <span className="stat-label">history states</span>
+          <span className="stat-value">{state.history.length}</span>
         </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <div className="stat">
+          <span className="stat-label">future states</span>
+          <span className="stat-value amber">{state.future.length}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
-
-export default App
